@@ -1,0 +1,11 @@
+## Private Communication using Encryption and Access Control
+### Topic Idea:
+- The idea for the project is to develop a service that can host private communication between two parties. Access control will be used to control who is able to access service sessions. The service will also encrypt messages and data in transit, and allow for decryption for those with access once delivered.
+
+### Relevant AWS Services:
+- AWS Lambda - will be explored for encryption/decryption functions
+- AWS Key Management - used for key storage for encryption services
+- AWS Cognito - will help to privatize communication and access
+- _More AWS services may be explored throughout the project, but these are some identified that may be relevant._
+
+
