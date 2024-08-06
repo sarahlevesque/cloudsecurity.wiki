@@ -10,6 +10,8 @@
 
 ### S3 (Storage):
 - Buckets: https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-bucket.html
+- Access Control: https://www.youtube.com/watch?v=xFzJw6wJ8eY
+
 
 ### AWS Key Management Services:
 - https://docs.aws.amazon.com/kms/latest/developerguide/getting-started.html
