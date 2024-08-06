@@ -12,6 +12,7 @@
 - AWS Lambda - will be explored for encryption/decryption functions
 - AWS Key Management - used for key storage for encryption services
 - AWS Cognito - will help to privatize communication and access
+- AWS Simple Storage Service - will help store all messages/data in a very secure manner
 - _More AWS services may be explored throughout the project, but these are some identified that may be relevant._
 
 ### Mockup Design:
