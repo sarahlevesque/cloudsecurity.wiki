@@ -13,12 +13,9 @@
 - Access Control: https://www.youtube.com/watch?v=xFzJw6wJ8eY
 
 
-### AWS Key Management Services:
-- https://docs.aws.amazon.com/kms/latest/developerguide/getting-started.html
+### AWS Private CA:
+- https://www.youtube.com/watch?v=XrrdyplT3PE
 
-### IAM Roles (access control and session host):
-- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html
-- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
 
 ### API Gateway:
 - https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
