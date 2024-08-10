@@ -5,8 +5,6 @@
 - https://docs.aws.amazon.com/lambda/latest/dg/security-dataprotection.html 
 - https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
 
-### VPC:
-- https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
 
 ### S3 (Storage):
 - Buckets: https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-bucket.html
