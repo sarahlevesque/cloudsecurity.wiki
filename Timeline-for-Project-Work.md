@@ -11,7 +11,8 @@
 >> Basic Design Planning, very simple architecture goals
 
 > Saturday, August 10th
->> More defense-in-depth design planning
+>> More defense-in-depth design planning.
+
 >> Continued AWS services research, confirmed services we will use
 
 > Sunday, August 11th
