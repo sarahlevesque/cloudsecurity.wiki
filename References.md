@@ -14,6 +14,9 @@
 ### AWS Private CA:
 - https://www.youtube.com/watch?v=XrrdyplT3PE
 
+### Application Load Balancer:
+- https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html
+
 
 ### API Gateway:
 - https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
