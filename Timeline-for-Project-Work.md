@@ -12,6 +12,7 @@
 
 > Saturday, August 10th
 >> More defense-in-depth design planning
+>> Continued AWS services research, confirmed services we will use
 
 > Sunday, August 11th
 >> Specific design plans outlined (plans for deployment)
