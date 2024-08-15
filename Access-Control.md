@@ -1,7 +1,8 @@
 # Access Control Infrastructure
+
 (For detailed trial and error process please visit: [Docs Notes](https://docs.google.com/document/d/1ryFrxxTJS_Iy2HgAox5W6hS_gvgnpfGwHFQPgIrk8N0/edit?usp=sharing)
 
-### Login Page:
+## Login Page:
 <img width="1440" alt="Screenshot 2024-08-15 at 10 42 30 AM" src="https://github.com/user-attachments/assets/947a300f-a88f-4c64-bd5c-76095ffcea84">
 
 ### How the system works:
@@ -22,3 +23,10 @@ Uploading key file and loading:
 Followed by redirection to admin dashboard (because of admin key):
 <img width="600" alt="Screenshot 2024-08-15 at 10 56 19 AM" src="https://github.com/user-attachments/assets/594b7c25-2f0e-46b9-af11-a5a77cd5ca45">
 (Note this is before the admin html was finalized, testing purposes)
+
+
+## PHP Script:
+
+## API Gateway Configuration:
+
+## AWS Lambda Function:
