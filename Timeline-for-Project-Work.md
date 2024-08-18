@@ -19,6 +19,7 @@
 > **Sunday, August 11th**
 >> Specific design plans outlined (plans for deployment)
 
+## Milestone 3:
 >** Wednesday, August 14th**
 >> Trial and error process begins : https://docs.google.com/document/d/1ryFrxxTJS_Iy2HgAox5W6hS_gvgnpfGwHFQPgIrk8N0/edit?usp=sharing
 
