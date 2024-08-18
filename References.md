@@ -4,18 +4,15 @@
 - https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
 - https://docs.aws.amazon.com/lambda/latest/dg/security-dataprotection.html 
 - https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+### HTTP API with Lambda:
+- https://youtu.be/Fz6AVHp_5DU?si=Cp0XWSiJ_MZIFrlo
+- https://youtu.be/7u1p5dieIh8?si=OxsVcxnHDEzJs930
 
 
 ### S3 (Storage):
 - Buckets: https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-bucket.html
 - Access Control: https://www.youtube.com/watch?v=xFzJw6wJ8eY
-
-
-### AWS Private CA:
-- https://www.youtube.com/watch?v=XrrdyplT3PE
-
-### Application Load Balancer:
-- https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html
+- S3 Intro Resource: https://youtu.be/tfU0JEZjcsg?si=OuoPhpfN6W8wsL4N
 
 
 ### API Gateway:
