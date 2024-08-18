@@ -20,7 +20,7 @@ Demonstrates that only public key files are supported:
 Uploading key file and loading:
 <img width="818" alt="Screenshot 2024-08-15 at 10 53 34 AM" src="https://github.com/user-attachments/assets/0130f3cc-62ad-4da6-a642-993fde5d98ed">
 
-Followed by redirection to admin dashboard (because of admin key):
+Followed by redirection to admin dashboard (because of admin key, clients would redirect to clients, etc):
 <img width="600" alt="Screenshot 2024-08-15 at 10 56 19 AM" src="https://github.com/user-attachments/assets/594b7c25-2f0e-46b9-af11-a5a77cd5ca45">
 (Note this is before the admin html was finalized, testing purposes)
 
