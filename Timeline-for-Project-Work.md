@@ -22,3 +22,5 @@
 >** Wednesday, August 14th**
 >> Trial and error process begins : https://docs.google.com/document/d/1ryFrxxTJS_Iy2HgAox5W6hS_gvgnpfGwHFQPgIrk8N0/edit?usp=sharing
 
+>** Thursday, August 15th**
+>> Functional Access Control implemented! (documented on Access Control git page)
