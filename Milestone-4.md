@@ -55,8 +55,32 @@ I think for the sake of this project goal, we assume that since the client can r
 
 Now at this point, we have established what exact encryption method we are using to store the data in each table, each file under the session ID that is uploaded is encrypted using a unique session ID that only the client can create. Since we have ensured the data at rest is successfully encrypted at this point, we spent more time adding layers to this process, by tampering with more AWS services. 
 
-**AWS Cloudwatch**
-... logs all API calls made to S3, allowing for monitoring access to S3 buckets and detection any unauthorized access or anomalies.
+## **AWS Cloudwatch**
+
+We decided to use AWS Cloudwatch and AWS Cloudtrail together as one serves the purpose of logging activity to a database and the other serves as a monitoring application for anomaly detection. 
+
+We first set up a trail in the AWS Cloudtrail dashboard to monitor all S3 activity, this means that whenever activity is documented, not only is it stored in a separate encrypted s3 bucket but also sends its logs to Cloudwatch for it to monitor the traffic to the s3 bucket.
+
+<img width="801" alt="Screenshot 2024-08-27 at 6 24 17 PM" src="https://github.com/user-attachments/assets/edf2d78f-facc-4218-9379-e918e53385d5">
+
+If we examine the s3 bucket where this data is stored we can see our cloud trail log file for accessing aws. 
+
+<img width="1272" alt="Screenshot 2024-08-27 at 6 32 19 PM" src="https://github.com/user-attachments/assets/b2c77485-e5eb-44f0-976a-64b13a722529">
+
+Now on Cloudwatch, I made a log group meant to trigger alarms based on several cases.
+
+<img width="1301" alt="Screenshot 2024-08-27 at 6 47 52 PM" src="https://github.com/user-attachments/assets/7af43284-a1a6-427c-844f-0d9051d91566">
+
+Unauthorized API Calls: ...
+IAM Role Change: ...
+Changing Cloudwatch Logging Protocol (Delete/Update/Stop): ...
+Deleting Keys: ...
+Bucket Deletion: ...
+Unauthorized User: ...
+
+...
+
+
 
 **Amazon GaurdDuty**
 ... Amazon GuardDuty provides continuous monitoring and threat detection. It can detect unusual activity or potential threats related to access and usage of your S3 buckets, such as unauthorized access or compromised IAM credentials.
