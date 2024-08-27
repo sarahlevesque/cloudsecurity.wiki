@@ -37,11 +37,21 @@ Now if we take a look at the function that uses this role we can successfully re
 <img width="1150" alt="Screenshot 2024-08-27 at 2 30 54 AM" src="https://github.com/user-attachments/assets/5fc4a939-2458-4851-97b0-a1c94c3fff11">
 
 The result returns what looks like Base64 Encoding which is where things get veeeeeeerrrrrryyyyy tricky. 
-Amazon's KMS allows us to encrypt and decrypt using direct keys _however it will not_ allow us to use decrypted keys to encrypt or decrypt messages. This would mean we would have to use a third party library ...
+Amazon's KMS allows us to encrypt and decrypt using direct keys _however it will not_ allow us to use decrypted keys to encrypt or decrypt messages as this is now considered user provided. This would mean we would have to use a third-party library that allows us to use a decrypted KMS key like Cryptography. 
 
-...
-...
-...
+When trying to use this library in an AWS Lambda function, you need to package it along with your Lambda function code. AWS Lambda does not come with third-party libraries like cryptography pre-installed, so you must include these dependencies in the deployment package. So I opened my terminal and first created a virtual environment. Within that virtual environment, I installed cryptography successfully, then I made a directory called lambda package and made a lambda function py script within that directory, as well as copy the python's cryptography packages into the folder. 
+
+<img width="1048" alt="Screenshot 2024-08-27 at 3 27 52 AM" src="https://github.com/user-attachments/assets/1cd3e8a3-c596-4787-a62d-10877d0194c3">
+
+This folder is then compressed and uploaded within the AWS Lambda function, completely replacing the prior scripting (this is important). This process took a large chunk of time as Amazon doesn't allow inline script editing for imported packages so I have to rezip the file every time I make a change that is not guaranteed to work. 
+
+<img width="1095" alt="Screenshot 2024-08-27 at 3 34 29 AM" src="https://github.com/user-attachments/assets/3748b435-559d-40d0-b4d3-06aca28a469e">
+
+Another thing I would like to note is that this is the most important lesson of version control, I learned from my mistake as well as other people online. Since there is a lack of versioning on my function, I can't replace the script with one that allows inline editing unless I have a small enough script that works, it doesn't let me revert because it's unsure what that is as this (the uploaded zip) is the new default. So I either delete this function and create a new one without the dependencies essentially starting over or I can continue this loop of trial and error with extended repackaging in-betweens. 
+
+I think for the sake of this project goal, we assume that since the client can retrieve the key successfully (especially in a possible scenario where the client is known ahead of time and the key is encrypted before being stored in the s3 bucket using the clients public key -- further ensuring security) that through KMS key decryption, we would use a third party decryption/encryption process to now send messages securely to the staff.
+
+## **Additional Secure Layers
 
 Now at this point, we have established what exact encryption method we are using to store the data in each table, each file under the session ID that is uploaded is encrypted using a unique session ID that only the client can create. Since we have ensured the data at rest is successfully encrypted at this point, we spent more time adding layers to this process, by tampering with more AWS services. 
 
