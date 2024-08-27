@@ -12,7 +12,7 @@ What you see in the screenshot are session IDs created by the staff themselves :
 
 ## **Session-Based Encryption**
 
-We first created a s3 bucket meant for storing information on the chat. To further add to the confidentiality goal of this solution we restricted access to the public unless the condition that the key is a staff key or admin key (manually entered in the settings for configuring the s3 bucket. Furthermore, the keys that are being referenced are changed every year, to ensure protection. 
+We first created a s3 bucket meant for storing information on the chat. To add to the confidentiality goal of this solution we restricted access to the public unless the condition that the key is a staff key or admin key (manually entered in the settings for configuring the s3 bucket). Furthermore, the keys that are being referenced are changed every year, to ensure protection. 
 
 Session Creation by Staff: The staff role, managed by AWS IAM (Identity and Access Management), has exclusive permission to create sessions. When a session is initiated, a unique Session ID is generated.
 
@@ -26,7 +26,7 @@ This lambda function uses an API gateway attached to the HTML javascript functio
 
 <img width="1282" alt="Screenshot 2024-08-27 at 2 19 08 AM" src="https://github.com/user-attachments/assets/2554518d-dbbe-40e2-b7ce-a3fa1ce3ac21">
 
-Now if we inspect inside this bucket we can see that the encrypted data (helpful for finding out if the key works) as well as the encryption key for the session (this would only be accessible to the staff who created it and the admin but it would be better to store the session keys in a separate database -- this is just for demonstration purposes to showcase the APIs successful functionality)
+Now if we inspect inside this bucket we can see that the encrypted data (helpful for finding out if the key works) as well as the encryption key for the session (this would only be accessible to the staff who created it and the admin but it would be better to store the session keys in a separate database, the use of AWS Secrets Manager would have been worth exploring -- this is just for demonstration purposes to showcase the APIs successful functionality)
 
 NEXT, its the client's turn, since this project aims to solve data confidentiality at rest, the process of transfer for how the client receives the session ID is irrelevant, let's assume its safety measures to be sufficient. Attached to the lc-client-role is the policy that allows the client to GET objects but not create objects. (This is the read-only level of limitation to ensure the client cannot interfere with the s3 bucket and doesn't have access to upload or store anything in the database only to pull and retrieve the session key)
 
@@ -55,7 +55,11 @@ I think for the sake of this project goal, we assume that since the client can r
 
 Now at this point, we have established what exact encryption method we are using to store the data in each table, each file under the session ID that is uploaded is encrypted using a unique session ID that only the client can create. Since we have ensured the data at rest is successfully encrypted at this point, we spent more time adding layers to this process, by tampering with more AWS services. 
 
- 
+**AWS Cloudwatch**
+... logs all API calls made to S3, allowing for monitoring access to S3 buckets and detection any unauthorized access or anomalies.
+
+**Amazon GaurdDuty**
+... Amazon GuardDuty provides continuous monitoring and threat detection. It can detect unusual activity or potential threats related to access and usage of your S3 buckets, such as unauthorized access or compromised IAM credentials.
 
 
 
