@@ -2,6 +2,11 @@
 
 (For detailed trial and error process please visit: [Docs Notes](https://docs.google.com/document/d/1ryFrxxTJS_Iy2HgAox5W6hS_gvgnpfGwHFQPgIrk8N0/edit?usp=sharing)
 
+## Video of Site Usage (with edge cases):
+
+https://github.com/user-attachments/assets/1f8f6708-af31-4e26-9754-6407b4781f08
+
+
 ## Login Page:
 <img width="1440" alt="Screenshot 2024-08-15 at 10 42 30 AM" src="https://github.com/user-attachments/assets/947a300f-a88f-4c64-bd5c-76095ffcea84">
 
