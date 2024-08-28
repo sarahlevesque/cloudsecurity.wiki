@@ -96,7 +96,16 @@ To prove the success of our system I am going to create an EC2 instance to trigg
 ... etc ...
 
 ## **Amazon GaurdDuty**
-... Amazon GuardDuty provides continuous monitoring and threat detection. It can detect unusual activity or potential threats related to access and usage of your S3 buckets, such as unauthorized access or compromised IAM credentials.
+
+Amazon GuardDuty would also help in this scenario using AI trained monitoring techniques and threat detection, while it functions similarly to Cloudtrails alarms, but it differs with a focus on the files being uploaded them selves. So while our protect gaurantees the confidentiality of data at rest it should also monitor the files themselves for any malware attachments that can pose as a potential threat. 
+
+It does this with scans and attach tags to the s3 uploads, so in a more efficient sense before any file is retrieved for the client or the staff, it will check for the tags like _NO THREAT DETECTED_
+
+<img width="880" alt="Screenshot 2024-08-27 at 9 20 00 PM" src="https://github.com/user-attachments/assets/89206c25-6b86-4169-9fad-9a0c08b90bfc">
+
+Ideally, it would have been beneficial to get this system working, we could not have enough time to implement and verify file contents. But essentially it would operate as an extra layer to the Cloudtrail detection protocols.
+
+
 
 
 
