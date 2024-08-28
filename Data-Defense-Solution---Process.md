@@ -93,7 +93,7 @@ Now whenever our alarms are triggered we can potentially have lambda functions t
 
 Additionally we toggled on the Anomaly detection that uses machine learning to filter out suspicious messages that we arent used to seeing, that way in scenarios where there are clauses we failed to consider we are able to catch the new data log ahead of time and think of an effective prevention solution. 
 
-## **Amazon GaurdDuty**
+## **Amazon GuardDuty**
 
 Amazon GuardDuty would also help in this scenario using AI trained monitoring techniques and threat detection, while it functions similarly to Cloudtrails alarms, but it differs with a focus on the files being uploaded them selves. So while our protect gaurantees the confidentiality of data at rest it should also monitor the files themselves for any malware attachments that can pose as a potential threat. 
 
