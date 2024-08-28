@@ -254,6 +254,150 @@ def lambda_handler(event, context):
         }
 ```
 
+## PHP Script to Create Sessions 
+We did not have time to successfully connect this to our lambda function and make it work, we tried but could not make it work. Thus, in theory it would have this functionality.
+
+- This script creates a new html file for each user that clicks to host a new session, allowing for unique and secure messaging sessions:
+```
+<?php
+// generate a unique ID for the user
+$userId = uniqid('user_', true);
+
+// sessions dir
+$directory = 'sessions/';
+
+// create the directory if it doesn't exist
+if (!is_dir($directory)) {
+    mkdir($directory, 0777, true);
+}
+$userPage = $directory . $userId . '.html';
+
+// template for users private sessions (recreated with each use)
+$userPageContent = "
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Messaging Session - $userId</title>
+    <link rel='stylesheet' href='../styles.css'>
+    <style>
+        .message-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        .chat-window {
+            height: 300px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            overflow-y: scroll;
+            background-color: #fff;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .message {
+            margin-bottom: 5px;
+        }
+        #message-input {
+            width: calc(100% - 80px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        #send-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: #fff;
+            cursor: pointer;
+        }
+        #send-button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class='message-container'>
+        <h1>Welcome, $userId</h1>
+        <div id='chat-window' class='chat-window'></div>
+        <input type='text' id='message-input' placeholder='Type your message...'>
+        <button id='send-button'>Send</button>
+    </div>
+
+    <script>
+        // initialize WebSocket connection
+        const ws = new WebSocket('ws://localhost:8080');
+        // WE WOULD HAVE LIKED TO HAVE MORE CONNECT WITH LAMBDA HERE (ran out of time in debugging this issue)
+
+        // when WebSocket connection is established
+        ws.onopen = () => {
+            console.log('Connected to WebSocket server');
+            ws.send('$userId has joined the chat.');
+        };
+
+        // When a message is received from the WebSocket server
+        ws.onmessage = (event) => {
+            const chatWindow = document.getElementById('chat-window');
+            const message = document.createElement('div');
+            message.className = 'message';
+            message.textContent = event.data;
+            chatWindow.appendChild(message);
+            chatWindow.scrollTop = chatWindow.scrollHeight; // Auto-scroll to the bottom
+        };
+
+        // when the send button is clicked
+        document.getElementById('send-button').addEventListener('click', () => {
+            const input = document.getElementById('message-input');
+            const message = input.value;
+            if (message) {
+                ws.send('$userId: ' + message);
+                input.value = '';
+            }
+        // WE WOULD HAVE LIKED TO HAVE MORE CONNECT WITH LAMBDA HERE (ran out of time in debugging this issue)
+
+        });
+
+        // when the Enter key is pressed in the input field
+        document.getElementById('message-input').addEventListener('keyup', (event) => {
+            if (event.key === 'Enter') {
+                document.getElementById('send-button').click();
+            }
+        });
+
+        // handle  connection close
+        ws.onclose = () => {
+            const chatWindow = document.getElementById('chat-window');
+            const message = document.createElement('div');
+            message.className = 'message';
+            message.textContent = 'Connection closed.';
+            chatWindow.appendChild(message);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        };
+
+        // handle the socket errors
+        ws.onerror = (error) => {
+            console.error('WebSocket error:', error);
+        };
+    </script>
+</body>
+</html>
+";
+
+// create the HTML file for the users
+file_put_contents($userPage, $userPageContent);
+
+// redirects the user to their specific messaging page crated for them
+header('Location: ' . $userPage);
+exit();
+?>
+``` 
+
 ## Secure Software Implementations: Other Factors We Would Want to Consider if We Fully Implemented the Software
 
 - URL Masking: We would want to have added more URL masking to secure the html pages when being privately accessed by our users. For example, URLs like "http://54.83.232.114/sessions/user_66ce74068e0e93.27883626.html" are dangerous because they use the users information as a local host in creating the html file, and thus can be used to gain access to the messaging dashboard. We would have masked these and potentially used a php script to redirect them, shortening the URL and increasing its defense.
