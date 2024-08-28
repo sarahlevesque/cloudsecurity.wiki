@@ -25,3 +25,10 @@
 
 >** Thursday, August 15th**
 >> Functional Access Control implemented! (documented on Access Control git page)
+
+## Milestone 4:
+>** Saturday, August 24th**
+>> Trial and error process begins for encryption and decryption (documented on Data Defense page)
+
+>** Tuesday, August 27th**
+>> Data Defense measures implemented (Cloudwatch, CloudTrail, etc)
