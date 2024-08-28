@@ -23,6 +23,14 @@ The design of our software involved a php script for creating new sessions, in w
 
 - To see how we secured this proposed software, see the _Milestone 4_ page
 
+## API Gateway Configuration
+
+<img width="1284" alt="Screenshot 2024-08-27 at 10 10 46 PM" src="https://github.com/user-attachments/assets/55205cd9-e0b5-42dd-a0cb-49ccea5b82e2">
+
+## IAM Permission for S3 and Lambda
+
+<img width="1291" alt="Screenshot 2024-08-27 at 10 11 40 PM" src="https://github.com/user-attachments/assets/bac9db9c-6ad6-4aed-8b65-5727b0254c01">
+
 ## Create Session (Staff Side) Lambda Function
 ```python
 import json
@@ -88,6 +96,14 @@ def decrypt_data(ciphertext_blob):
     return decrypted_data['Plaintext'].decode('utf-8')
 ```
 
+## API Gateway Configuration
+
+<img width="1283" alt="Screenshot 2024-08-27 at 10 15 57 PM" src="https://github.com/user-attachments/assets/bebc2c10-0cfb-46f8-bce4-edeaa9b82141">
+
+## IAM Permission for S3 and Lambda
+
+<img width="1284" alt="Screenshot 2024-08-27 at 10 15 17 PM" src="https://github.com/user-attachments/assets/8bbaa1fd-fd68-4484-b879-953f4bf2aa60">
+
 ## Fetch Session ID (Client Side) Lambda Function
 ```python
 import boto3
@@ -129,6 +145,12 @@ def lambda_handler(event, context):
 ```
 
 ## Encrypt and Decrypt Lambda Functions
+
+One thing I would like to note is that initially, these lambda functions did work in a test s3 bucket as you can see in the screenshot below
+
+<img width="1283" alt="Screenshot 2024-08-27 at 10 03 22 PM" src="https://github.com/user-attachments/assets/1e61f643-7d8c-452d-a7f7-86502d5b4312">
+
+But as we migrated environments there were lots of policy changes we had to fix that would cause the function to fail do to denial of access, but we know our functions work through previous testing, so linked below are the lambda functions.
 
 Encrypt Keys for storage in S3 Bucket
 
