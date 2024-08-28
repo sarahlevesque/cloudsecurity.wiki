@@ -71,18 +71,31 @@ Now on Cloudwatch, I made a log group meant to trigger alarms based on several c
 
 <img width="1301" alt="Screenshot 2024-08-27 at 6 47 52 PM" src="https://github.com/user-attachments/assets/7af43284-a1a6-427c-844f-0d9051d91566">
 
-Unauthorized API Calls: ...
-IAM Role Change: ...
-Changing Cloudwatch Logging Protocol (Delete/Update/Stop): ...
-Deleting Keys: ...
-Bucket Deletion: ...
-Unauthorized User: ...
+## Several Metric Filters that are connected to a Cloudwatch Alarm
 
-...
+**Unauthorized API Calls:** This case deals with scenarios where the API call was denied due to insufficient permissions
 
+**IAM Role Change:** This case deals with changes to IAM policies, including adding or deleting inline policies.
 
+**Changing Cloudwatch Logging Protocol (Delete/Update/Stop):** This case tracks changes to CloudTrail configuration, such as stopping the logging, deleting, or updating the trail.
 
-**Amazon GaurdDuty**
+**Deleting Keys:** This case detects when a KMS key is scheduled for deletion, which could be a critical action.
+
+**Bucket Deletion:** This case detects changes to S3 bucket policies, including the creation or deletion of policies.
+
+**Unauthorized User:** This case deals with EC2 instances that are launched by entities other than IAM users, which might indicate suspicious activity.
+
+<img width="1319" alt="Screenshot 2024-08-27 at 8 48 09 PM" src="https://github.com/user-attachments/assets/076d13b2-478c-4086-b57f-678e1eeb343a">
+
+Now whenever our alarms are triggered we can potentially have lambda functions to handle the confidentiality protocol, whether its moving the data to a new location or shutting down the s3 bucket, we set the conditions in place for future scenarios of a more fleshed out system to handle the anomalies. 
+
+Additionally we toggled on the Anomaly detection that uses machine learning to filter out suspicious messages that we arent used to seeing, that way in scenarios where there are clauses we failed to consider we are able to catch the new data log ahead of time and think of an effective prevention solution. 
+
+To prove the success of our system I am going to create an EC2 instance to trigger one of our alarms.
+
+... etc ...
+
+## **Amazon GaurdDuty**
 ... Amazon GuardDuty provides continuous monitoring and threat detection. It can detect unusual activity or potential threats related to access and usage of your S3 buckets, such as unauthorized access or compromised IAM credentials.
 
 
