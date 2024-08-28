@@ -23,7 +23,213 @@ The design of our software involved a php script for creating new sessions, in w
 
 - To see how we secured this proposed software, see the _Milestone 4_ page
 
+## Create Session (Staff Side) Lambda Function
+```python
+import json
+import boto3
+import base64
+import uuid
+
+def lambda_handler(event, context):
+    # Initialize Boto3 clients for KMS and S3
+    kms_client = boto3.client('kms')
+    s3_client = boto3.client('s3')
+
+    # Generate a unique session ID
+    session_id = str(uuid.uuid4())
+
+    # Generate a new data key using KMS
+    kms_key_id = 'arn:aws:kms:us-east-1:219568053538:key/5cd54195-0e62-44ff-ba6d-703d9aae8a9c'
+    response = kms_client.generate_data_key(KeyId=kms_key_id, KeySpec='AES_256')
+
+    # Get the plaintext and ciphertext versions of the key
+    plaintext_key = response['Plaintext']
+    ciphertext_key = response['CiphertextBlob']
+
+    # Encrypt some data using KMS 
+    data_to_encrypt = "Your secret message goes here"
+    encrypted_data = kms_client.encrypt(
+        KeyId=kms_key_id,
+        Plaintext=data_to_encrypt
+    )['CiphertextBlob']
+
+    # Store the encrypted session key and data in S3
+    bucket_name = 'lc-message-sessions'
+    s3_key = f'{session_id}/encrypted-session-key'
+    s3_client.put_object(
+        Bucket=bucket_name,
+        Key=s3_key,
+        Body=ciphertext_key,
+        ServerSideEncryption='aws:kms',
+        SSEKMSKeyId=kms_key_id
+    )
+
+    encrypted_data_s3_key = f'{session_id}/encrypted-data'
+    s3_client.put_object(
+        Bucket=bucket_name,
+        Key=encrypted_data_s3_key,
+        Body=encrypted_data,
+        ServerSideEncryption='aws:kms',
+        SSEKMSKeyId=kms_key_id
+    )
+
+    return {
+        'statusCode': 200,
+        'body': json.dumps({
+            'message': 'Session key generated, data encrypted, and stored successfully',
+            'session_id': session_id,
+            'encrypted_data_s3_key': encrypted_data_s3_key
+        })
+    }
+
+def decrypt_data(ciphertext_blob):
+    kms_client = boto3.client('kms')
+    decrypted_data = kms_client.decrypt(CiphertextBlob=ciphertext_blob)
+    return decrypted_data['Plaintext'].decode('utf-8')
+```
+
+## Fetch Session ID (Client Side) Lambda Function
+```python
+import boto3
+import base64
+
+def get_encrypted_session_key(bucket_name, session_id, s3_key):
+    # Initialize the S3 client
+    s3_client = boto3.client('s3')
+
+    # Download the encrypted session key from S3
+    response = s3_client.get_object(Bucket=bucket_name, Key=s3_key)
+    encrypted_session_key = response['Body'].read()
+    return encrypted_session_key
+
+def decrypt_session_key(encrypted_session_key):
+    kms_client = boto3.client('kms')
+    response = kms_client.decrypt(CiphertextBlob=encrypted_session_key)
+    decrypted_key = response['Plaintext']
+    return decrypted_key
+
+def lambda_handler(event, context):
+    bucket_name = event['bucket_name']
+    session_id = event['session_id']
+    s3_key = event['s3_key']
+
+    # Get the encrypted session key
+    encrypted_session_key = get_encrypted_session_key(bucket_name, session_id, s3_key)
+
+    # Decrypt the session key
+    decrypted_key = decrypt_session_key(encrypted_session_key)
+
+    # Base64 encode the decrypted key before returning
+    base64_encoded_key = base64.b64encode(decrypted_key).decode('utf-8')
+
+    return {
+        'statusCode': 200,
+        'decrypted_key': base64_encoded_key
+    }
+```
+
 ## Encrypt and Decrypt Lambda Functions
+
+Encrypt Keys for storage in S3 Bucket
+```python
+import json
+import boto3
+import base64
+
+def lambda_handler(event, context):
+    try:
+        # Extract parameters from event
+        symmetric_key_id = event['symmetric_key_id']
+        plaintext = event['plaintext']
+        bucket_name = event['bucket']
+        object_key = event['key']
+
+        # Create a KMS client
+        kms_client = boto3.client('kms')
+
+        # Encrypt the data using the symmetric KMS key
+        encrypted_response = kms_client.encrypt(
+            KeyId=symmetric_key_id,  # Symmetric KMS Key ID
+            Plaintext=plaintext.encode('utf-8'),  # Encode plaintext as bytes
+            EncryptionAlgorithm='SYMMETRIC_DEFAULT'  # Default symmetric encryption algorithm
+        )
+
+        encrypted_data = encrypted_response['CiphertextBlob']
+
+        # Encode the binary data as a base64 string for safe storage
+        encrypted_data_base64 = base64.b64encode(encrypted_data).decode('utf-8')
+
+        # Create an S3 client
+        s3_client = boto3.client('s3')
+
+        # Upload the encrypted data to S3
+        s3_client.put_object(
+            Bucket=bucket_name,
+            Key=object_key,
+            Body=encrypted_data_base64
+        )
+
+        return {
+            'statusCode': 200,
+            'body': json.dumps({
+                'message': 'Text encrypted and stored successfully'
+            })
+        }
+
+    except Exception as e:
+        return {
+            'statusCode': 500,
+            'body': json.dumps(f'Error: {str(e)}')
+        }
+```
+
+## Decrypt Function
+
+```python
+import json
+import boto3
+import base64
+
+def lambda_handler(event, context):
+    try:
+        # Extract parameters from event
+        bucket_name = event['bucket_name']
+        object_key = event['key']
+        symmetric_key_id = event['symmetric_key_id']
+
+        # Create S3 client to fetch the encrypted data
+        s3_client = boto3.client('s3')
+        s3_object = s3_client.get_object(Bucket=bucket_name, Key=object_key)
+        encrypted_data_base64 = s3_object['Body'].read().decode('utf-8')
+
+        # Decode the base64-encoded encrypted data
+        encrypted_data = base64.b64decode(encrypted_data_base64)
+
+        # Create KMS client to decrypt the data
+        kms_client = boto3.client('kms')
+
+        # Decrypt the data using KMS
+        decrypt_response = kms_client.decrypt(
+            KeyId=symmetric_key_id,  # Symmetric KMS Key ID
+            CiphertextBlob=encrypted_data
+        )
+
+        # Extract the decrypted plaintext
+        plaintext = decrypt_response['Plaintext'].decode('utf-8')
+
+        return {
+            'statusCode': 200,
+            'body': json.dumps({
+                'decrypted_data': plaintext  # Return the decrypted plaintext data
+            })
+        }
+
+    except Exception as e:
+        return {
+            'statusCode': 500,
+            'body': json.dumps(f'Error: {str(e)}')
+        }
+```
 
 ## Secure Software Implementations: Other Factors We Would Want to Consider if We Fully Implemented the Software
 
