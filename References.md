@@ -19,3 +19,5 @@
 ### API Gateway:
 - https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
 - https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html#api-gateway-overview-features
+- https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
+- https://www.w3schools.com/tags/ref_httpmethods.asp 
