@@ -4,6 +4,7 @@
 - https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
 - https://docs.aws.amazon.com/lambda/latest/dg/security-dataprotection.html 
 - https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+- https://medium.com/@mjuliag/adapting-a-python-script-to-a-serverless-lambda-function-cc250cff9b21
 ### HTTP API with Lambda:
 - https://youtu.be/Fz6AVHp_5DU?si=Cp0XWSiJ_MZIFrlo
 - https://youtu.be/7u1p5dieIh8?si=OxsVcxnHDEzJs930
