@@ -131,6 +131,7 @@ def lambda_handler(event, context):
 ## Encrypt and Decrypt Lambda Functions
 
 Encrypt Keys for storage in S3 Bucket
+
 ```python
 import json
 import boto3
@@ -183,7 +184,7 @@ def lambda_handler(event, context):
         }
 ```
 
-## Decrypt Function
+Decrypt Function using the KMS upon retrieval
 
 ```python
 import json
