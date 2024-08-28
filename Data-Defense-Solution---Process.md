@@ -87,7 +87,9 @@ Now on Cloudwatch, I made a log group meant to trigger alarms based on several c
 
 <img width="1319" alt="Screenshot 2024-08-27 at 8 48 09 PM" src="https://github.com/user-attachments/assets/076d13b2-478c-4086-b57f-678e1eeb343a">
 
-Now whenever our alarms are triggered we can potentially have lambda functions to handle the confidentiality protocol, whether its moving the data to a new location or shutting down the s3 bucket, we set the conditions in place for future scenarios of a more fleshed out system to handle the anomalies. 
+Now whenever our alarms are triggered we can potentially have lambda functions to handle the confidentiality protocol, whether its moving the data to a new location or shutting down the s3 bucket, we set the conditions in place for future scenarios of a more fleshed out system to handle the anomalies. This is all connected to the dashboard that showcases all the alarms when examining up close. 
+
+![image](https://github.com/user-attachments/assets/3c33c920-eeae-475a-a606-d02ee1d02692)
 
 Additionally we toggled on the Anomaly detection that uses machine learning to filter out suspicious messages that we arent used to seeing, that way in scenarios where there are clauses we failed to consider we are able to catch the new data log ahead of time and think of an effective prevention solution. 
 
@@ -100,6 +102,10 @@ It does this with scans and attach tags to the s3 uploads, so in a more efficien
 <img width="880" alt="Screenshot 2024-08-27 at 9 20 00 PM" src="https://github.com/user-attachments/assets/89206c25-6b86-4169-9fad-9a0c08b90bfc">
 
 Ideally, it would have been beneficial to get this system working, we could not have enough time to implement and verify file contents. But essentially it would operate as an extra layer to the Cloudtrail detection protocols.
+
+## **Pricing**
+
+.....
 
 
 
