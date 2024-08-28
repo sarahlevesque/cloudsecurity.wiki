@@ -2,6 +2,8 @@
 
 # Design of our Messaging System
 
+https://github.com/user-attachments/assets/d9d334dc-9ad5-41d0-9a58-7ad7712fbe93
+
 ## Security Layers
 - As documented in our access control and milestone 4 wiki pages, there are two layers of security to access the messaging software. 
 ### Layers
