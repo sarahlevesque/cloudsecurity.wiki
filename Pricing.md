@@ -18,7 +18,10 @@ AWS CloudWatch and CloudTrail:
 AWS API Gateway
 - Costs $3.50 per million calls, again a low cost for our use purposes
 
-# Overall, we estimate our monthly costs, depending on the number of staff, would be around $100 dollars and likely less (not including AWS account payment)
+EC2 Instances
+- We use a _t2.small_ instance, which costs $0.023 per hour for on-demand pricing. Thus, if we have it active all day every day, it would cost roughly $17 a month.
+
+## Overall, we estimate our monthly costs, depending on the number of staff, would be around $100 dollars and likely less (not including AWS account payment)
 
 
 
