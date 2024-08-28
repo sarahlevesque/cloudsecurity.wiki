@@ -1,6 +1,13 @@
 # Access Control Infrastructure
 
-(For detailed trial and error process please visit: [Docs Notes](https://docs.google.com/document/d/1ryFrxxTJS_Iy2HgAox5W6hS_gvgnpfGwHFQPgIrk8N0/edit?usp=sharing)
+
+
+******
+**(For detailed trial and error process please visit: [Docs Notes](https://docs.google.com/document/d/1ryFrxxTJS_Iy2HgAox5W6hS_gvgnpfGwHFQPgIrk8N0/edit?usp=sharing)**
+**********
+
+
+
 
 ## Video of Site Usage (with edge cases):
 
