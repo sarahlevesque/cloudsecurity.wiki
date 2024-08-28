@@ -51,7 +51,7 @@ Another thing I would like to note is that this is the most important lesson of 
 
 I think for the sake of this project goal, we assume that since the client can retrieve the key successfully (especially in a possible scenario where the client is known ahead of time and the key is encrypted before being stored in the s3 bucket using the clients public key -- further ensuring security) that through KMS key decryption, we would use a third party decryption/encryption process to now send messages securely to the staff.
 
-## **Additional Secure Layers
+## **Additional Secure Layers**
 
 Now at this point, we have established what exact encryption method we are using to store the data in each table, each file under the session ID that is uploaded is encrypted using a unique session ID that only the client can create. Since we have ensured the data at rest is successfully encrypted at this point, we spent more time adding layers to this process, by tampering with more AWS services. 
 
