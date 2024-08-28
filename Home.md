@@ -8,6 +8,11 @@ COSC 55
 # Private Communication using Encryption and Access Control
 ## Welcome to LowkeyConnecx!
 
+******
+**(For detailed trial and error process please visit: [Docs Notes](https://docs.google.com/document/d/1ryFrxxTJS_Iy2HgAox5W6hS_gvgnpfGwHFQPgIrk8N0/edit?usp=sharing)**
+**********
+
+
 ### Project Overview
 
 The goal of this project is to develop a secure communication service for a company that ensures private messaging between two parties (either staff to staff or staff to client). This service will use encryption to protect messages both in transit and at rest, and will implement robust access control mechanisms to regulate who can access communication sessions. 
