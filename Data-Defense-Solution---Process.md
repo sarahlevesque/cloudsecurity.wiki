@@ -1,6 +1,7 @@
 # Cloud security solution
 
 ## **Data Confidentiality at Rest**
+(~15-16 hours to implement through trial and error)
 
 We wanted to ensure the client and staff data was properly stored in a s3 bucket. Apart from s3's built-in automatic encrytion process, we added an extra layer of protection: session IDs. The staff role (managed by IAM) is allowed to create sessions, this generates a unique key ID that is encrypted and stored within the S3 bucket under a new subfolder called the sessionID. (If we knew the client ahead of time there would be an assummed process of encryption with the clients public key) The client who would obtain the session ID can only get the session key from the s3 bucket, and decrypt the key using that key to both encrypt and decrypt messages to the staff. The admin would be the only role with the ability to view all sessions. 
 
